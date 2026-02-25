@@ -1,0 +1,1523 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مصر نحو مستقبل أخضر</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #1d1d1f;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Liquid Glass Effect */
+        .glass {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Header */
+        .header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 16px 24px;
+            transition: all 0.3s ease;
+        }
+
+        .header.scrolled {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: white;
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 24px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 8px 16px;
+            border-radius: 12px;
+        }
+
+        .nav-links a:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><defs><radialGradient id="grad1" cx="50%" cy="50%" r="50%"><stop offset="0%" style="stop-color:rgba(255,255,255,0.1);stop-opacity:1" /><stop offset="100%" style="stop-color:rgba(255,255,255,0);stop-opacity:0" /></radialGradient></defs><circle cx="200" cy="200" r="100" fill="url(%23grad1)"><animateTransform attributeName="transform" attributeType="XML" type="translate" values="0,0;800,600;0,0" dur="20s" repeatCount="indefinite"/></circle><circle cx="800" cy="300" r="150" fill="url(%23grad1)"><animateTransform attributeName="transform" attributeType="XML" type="translate" values="0,0;-600,400;0,0" dur="25s" repeatCount="indefinite"/></circle><circle cx="400" cy="700" r="80" fill="url(%23grad1)"><animateTransform attributeName="transform" attributeType="XML" type="translate" values="0,0;400,-500;0,0" dur="18s" repeatCount="indefinite"/></circle></svg>') center/cover;
+            opacity: 0.3;
+            animation: float 20s infinite ease-in-out;
+            pointer-events: none;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .hero-content {
+            max-width: 800px;
+            animation: fadeInUp 1.2s ease-out;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 800;
+            color: white;
+            margin-bottom: 24px;
+            text-shadow: 0 0 40px rgba(255, 255, 255, 0.3);
+            animation: glow 3s infinite alternate;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 40px rgba(255, 255, 255, 0.3); }
+            to { text-shadow: 0 0 60px rgba(255, 255, 255, 0.6); }
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 32px;
+            line-height: 1.8;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 16px 32px;
+            background: linear-gradient(135deg, #00c851, #007e33);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 32px rgba(0, 200, 81, 0.3);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 8px 32px rgba(0, 200, 81, 0.3); }
+            50% { box-shadow: 0 8px 48px rgba(0, 200, 81, 0.5); }
+            100% { box-shadow: 0 8px 32px rgba(0, 200, 81, 0.3); }
+        }
+
+        .cta-button:hover {
+            transform: translateY(-4px) scale(1.05);
+            box-shadow: 0 16px 48px rgba(0, 200, 81, 0.4);
+        }
+
+        /* Sections */
+        .section {
+            padding: 120px 24px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: white;
+            text-align: center;
+            margin-bottom: 64px;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+
+        /* Cards */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 32px;
+            margin-bottom: 64px;
+        }
+
+        .card {
+            padding: 32px;
+            transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+            transform: translateY(20px);
+            opacity: 0;
+            animation: slideInUp 0.8s ease-out forwards;
+        }
+
+        .card:nth-child(odd) {
+            animation-delay: 0.1s;
+        }
+
+        .card:nth-child(even) {
+            animation-delay: 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 20px 64px rgba(0, 0, 0, 0.2);
+        }
+
+        .card h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: white;
+            margin-bottom: 16px;
+        }
+
+        .card p {
+            color: #ffffffcc;
+            line-height: 1.7;
+        }
+
+        /* Stats Section */
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 24px;
+            margin: 64px 0;
+        }
+
+        .stat-card {
+            text-align: center;
+            padding: 24px;
+            animation: fadeIn 1s ease-out;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 800;
+            color: #00c851;
+            display: block;
+            margin-bottom: 8px;
+            animation: countUp 2s ease-out;
+        }
+
+        .stat-label {
+            color: rgba(255, 255, 255, 0.9);
+            font-weight: 500;
+        }
+
+        /* Table Styles */
+        .table-container {
+            overflow-x: auto;
+            margin: 32px 0;
+            border-radius: 16px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+        }
+
+        th, td {
+            padding: 16px;
+            text-align: right;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        th {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-weight: 600;
+        }
+
+        td {
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        tr:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            padding: 32px 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            height: 100%;
+            width: 2px;
+            background: linear-gradient(to bottom, #00c851, #007e33);
+            transform: translateX(-50%);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 64px;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+
+        .timeline-item:nth-child(odd) {
+            padding-right: 60%;
+            animation-delay: 0.1s;
+        }
+
+        .timeline-item:nth-child(even) {
+            padding-left: 60%;
+            animation-delay: 0.2s;
+        }
+
+        .timeline-content {
+            padding: 24px;
+            border-radius: 16px;
+            position: relative;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 24px;
+            width: 16px;
+            height: 16px;
+            background: #00c851;
+            border-radius: 50%;
+            transform: translateX(-50%);
+            box-shadow: 0 0 20px rgba(0, 200, 81, 0.6);
+            animation: pulse 2s infinite;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes countUp {
+            from { transform: scale(0.5); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        /* Floating Elements */
+        .floating-element {
+            position: fixed;
+            pointer-events: none;
+            z-index: -1;
+            opacity: 0.1;
+        }
+
+        .floating-1 {
+            top: 20%;
+            right: 10%;
+            animation: float 15s infinite ease-in-out;
+        }
+
+        .floating-2 {
+            bottom: 20%;
+            left: 10%;
+            animation: float 20s infinite ease-in-out reverse;
+        }
+
+        .floating-3 {
+            top: 60%;
+            right: 5%;
+            animation: float 18s infinite ease-in-out;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .timeline-item:nth-child(odd),
+            .timeline-item:nth-child(even) {
+                padding-right: 0;
+                padding-left: 32px;
+            }
+            
+            .timeline::before {
+                left: 16px;
+            }
+            
+            .timeline-item::before {
+                left: 16px;
+                transform: translateX(-50%);
+            }
+        }
+
+        /* Special Effects */
+        .particle {
+            position: fixed;
+            pointer-events: none;
+            z-index: -1;
+            width: 4px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 50%;
+            animation: particleFloat 10s infinite linear;
+        }
+
+        @keyframes particleFloat {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Footer */
+        .footer {
+            padding: 64px 24px 32px;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.8);
+        }
+        
+    </style>
+</head>
+<body>
+    <!-- Floating Elements -->
+    <div class="floating-element floating-1">
+        <svg width="100" height="100" viewBox="0 0 100 100">
+            <circle cx="50" cy="50" r="40" fill="rgba(0, 200, 81, 0.2)" />
+        </svg>
+    </div>
+    
+    <div class="floating-element floating-2">
+        <svg width="150" height="150" viewBox="0 0 150 150">
+            <polygon points="75,20 120,60 120,110 75,130 30,110 30,60" fill="rgba(102, 126, 234, 0.2)" />
+        </svg>
+    </div>
+    
+    <div class="floating-element floating-3">
+        <svg width="80" height="80" viewBox="0 0 80 80">
+            <rect x="20" y="20" width="40" height="40" rx="8" fill="rgba(118, 75, 162, 0.2)" />
+        </svg>
+    </div>
+
+    <!-- Header -->
+    <header class="header glass" id="header">
+        <nav class="nav">
+            <div class="logo" style="display:flex;align-items:center;gap:8px;">
+  <img src="https://images.emojiterra.com/twitter/v14.0/1024px/1f1ea-1f1ec.png"
+       alt="علم مصر"
+       style="width:24px; height:auto;">
+  <span>مصر الخضراء</span>
+</div>
+
+            <ul class="nav-links">
+                <li><a href="#home">الرئيسية</a></li>
+                <li><a href="#energy">الطاقة المتجددة</a></li>
+                <li><a href="#cities">المدن الذكية</a></li>
+                <li><a href="#economy">الاقتصاد الدائري</a></li>
+                <li><a href="#transportation">النقل المستدام</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>مصر نحو مستقبل أخضر</h1>
+            <p>خارطة طريق استراتيجية وإنجازات رائدة في التكنولوجيا الخضراء - تحول غير مسبوق نحو الاقتصاد الأخضر مدفوعاً بالتزام راسخ بأهداف التنمية المستدامة ورؤية مصر 2030</p>
+            <a href="#energy" class="cta-button">استكشف الإنجازات</a>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2 class="section-title">💡 المفاهيم الرئيسية</h2>
+        
+        <div class="cards-grid">
+            <div class="card glass">
+                <h3>🌱 التكنولوجيا الخضراء (Green Technology)</h3>
+                <p>مصطلح واسع يشير إلى استخدام الابتكارات والمعرفة العلمية لإنشاء منتجات وخدمات أقل ضرراً بالبيئة والمجتمع. يشمل ذلك مجموعة متنوعة من المجالات مثل الطاقة المتجددة، كفاءة الطاقة، إدارة المخلفات، ومعالجة المياه.</p>
+            </div>
+            
+            <div class="card glass">
+                <h3>🧹 التكنولوجيا النظيفة (Clean Technology)</h3>
+                <p>تُعتبر فئة فرعية من التكنولوجيا الخضراء، وتركز تحديداً على المنتجات أو الخدمات التي تستخدم موارد أقل ويكون لها تأثير بيئي ضئيل مقارنةً بالتقنيات التقليدية.</p>
+            </div>
+            
+            <div class="card glass">
+                <h3>💻 تكنولوجيا المعلومات الخضراء (Green IT)</h3>
+                <p>تُعرف أيضاً بالحوسبة الخضراء أو تكنولوجيا المعلومات المستدامة، وهي الممارسات والتقنيات التي تهدف إلى تقليل الأثر البيئي لقطاع تكنولوجيا المعلومات، مثل استخدام أجهزة كمبيوتر ومراكز بيانات موفرة للطاقة.</p>
+            </div>
+        </div>
+    </section>
+    <section id="green-tech" style="max-width: 800px; margin: 20px auto; padding: 20px; background: #ffffff1a; border-radius: 10px;">
+  <h2 style="text-align: center; color: #29b630;">التكنولوجيا الخضراء 🌱</h2>
+  <p style="color: #e6c9c9; text-align: justify;">مصطلح واسع يشير إلى استخدام الابتكارات والمعرفة العلمية لإنشاء منتجات وخدمات أقل ضرراً بالبيئة والمجتمع. يشمل ذلك مجموعة متنوعة من المجالات مثل الطاقة المتجددة، كفاءة الطاقة، إدارة المخلفات، ومعالجة المياه.</p>
+  <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 10px; margin-top: 15px;">
+    <iframe src="https://www.youtube.com/embed/rbqlWilkZ1o" 
+            style="position: absolute; top:0; left: 0; width: 100%; height: 100%; border: 0;" 
+            title="التكنولوجيا الخضراء" 
+            allowfullscreen>
+    </iframe>
+  </div>
+</section>
+
+    <section class="eg-green-tech" aria-labelledby="eg-gt-heading" dir="rtl">
+  <style>
+    .eg-green-tech{max-width:1000px;margin:18px auto;padding:16px;border-radius:12px;background:#ffffff1a;font-family:inherit}
+    .eg-header{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+    .eg-kicker{background:#0b9d57;color:#ffffffcc;padding:6px 10px;border-radius:999px;font-weight:700;font-size:13px}
+    .eg-title{margin:0;font-size:20px}
+    .eg-sub{margin:6px 0 14px;color:#e8e8e8;font-size:14px}
+    .eg-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+    .eg-card{background:#ffffff28;padding:14px;border-radius:10px;box-shadow:0 6px 14px rgba(11,157,87,0.06)}
+    .eg-card h3{margin:0 0 8px;font-size:15px}
+    .eg-card ul{margin:0;padding-inline-start:16px;color:#374151}
+    .eg-card li{margin:6px 0;font-size:14px;line-height:1.45}
+    @media (max-width:520px){.eg-header{flex-direction:column;align-items:flex-start}.eg-title{font-size:17px}}
+  </style>
+
+  <div class="eg-header">
+    <span class="eg-kicker">التكنولوجيا الخضراء — مصر</span>
+    <div>
+      <h2 id="eg-gt-heading" class="eg-title">محاور رئيسية</h2>
+      <p class="eg-sub">قائمة موجزة للعناوين الفرعية لكل محور.</p>
+    </div>
+  </div>
+
+  <div class="eg-grid" role="list">
+    <article class="eg-card" role="listitem" aria-labelledby="e1">
+      <h3 id="e1">الطاقة المتجددة</h3>
+      <ul>
+        <li>الطاقة الشمسية</li>
+        <li>طاقة الرياح</li>
+        <li>الطاقة الكهرومائية</li>
+        <li>الوقود الحيوي</li>
+      </ul>
+    </article>
+
+    <article class="eg-card" role="listitem" aria-labelledby="e2">
+      <h3 id="e2">إدارة المياه</h3>
+      <ul>
+        <li>تحلية المياه</li>
+        <li>معالجة مياه الصرف الصحي وإعادة استخدامها</li>
+        <li>تبطين الترع</li>
+        <li>الري الحديث</li>
+      </ul>
+    </article>
+
+    <article class="eg-card" role="listitem" aria-labelledby="e3">
+      <h3 id="e3">إدارة المخلفات</h3>
+      <ul>
+        <li>إعادة تدوير المخلفات الصلبة</li>
+        <li>تحويل المخلفات إلى طاقة (Waste-to-Energy)</li>
+        <li>السماد العضوي (الكمبوست)</li>
+      </ul>
+    </article>
+
+    <article class="eg-card" role="listitem" aria-labelledby="e4">
+      <h3 id="e4">النقل المستدام</h3>
+      <ul>
+        <li>السيارات الكهربائية</li>
+        <li>السكك الحديدية الخضراء</li>
+        <li>النقل العام الذكي</li>
+      </ul>
+    </article>
+
+    <article class="eg-card" role="listitem" aria-labelledby="e5">
+      <h3 id="e5">الزراعة المستدامة</h3>
+      <ul>
+        <li>الزراعة العضوية</li>
+        <li>الزراعة المائية (Hydroponics)</li>
+        <li>الزراعة الذكية (Smart Agriculture)</li>
+      </ul>
+    </article>
+
+    <article class="eg-card" role="listitem" aria-labelledby="e6">
+      <h3 id="e6">البناء الأخضر</h3>
+      <ul>
+        <li>المباني الموفرة للطاقة</li>
+        <li>استخدام مواد بناء صديقة للبيئة</li>
+        <li>التصميم المستدام</li>
+      </ul>
+    </article>
+
+    <article class="eg-card" role="listitem" aria-labelledby="e7">
+      <h3 id="e7">الصناعة الخضراء</h3>
+      <ul>
+        <li>تقليل الانبعاثات الكربونية</li>
+        <li>الإنتاج الأنظف</li>
+        <li>كفاءة استخدام الموارد</li>
+      </ul>
+    </article>
+
+    <article class="eg-card" role="listitem" aria-labelledby="e8">
+      <h3 id="e8">التكنولوجيا المالية الخضراء (Green FinTech)</h3>
+      <ul>
+        <li>الاستثمار في المشاريع الخضراء</li>
+        <li>القروض الخضراء</li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+
+    <!-- Executive Summary -->
+    <section class="section">
+        <h2 class="section-title">الملخص التنفيذي</h2>
+        <div class="cards-grid">
+            <div class="card glass">
+                <h3>🌟 التحول الاستراتيجي</h3>
+                <p>تشهد مصر تحولاً استراتيجياً غير مسبوق نحو الاقتصاد الأخضر، مدفوعاً بالتزام راسخ بأهداف التنمية المستدامة ورؤية مصر 2030. لم تعد القضايا البيئية مجرد اعتبارات هامشية، بل أصبحت جزءاً لا يتجزأ من منظومة التنمية الشاملة.</p>
+            </div>
+            <div class="card glass">
+                <h3>🔗 خارطة الطريق المتكاملة</h3>
+                <p>يتجاوز هذا التحول مجرد الإعلان عن مشاريع فردية، ليمثل خارطة طريق متكاملة تجمع بين التشريعات الداعمة، والاستثمارات الضخمة، والمبادرات المجتمعية، بهدف تحقيق التوازن بين النمو الاقتصادي، العدالة الاجتماعية، والحفاظ على البيئة.</p>
+            </div>
+            <div class="card glass">
+                <h3>⚡ابرز الانجازات</h3>
+                <p>تتجلى أبرز إنجازات هذا التحول في قطاع الطاقة المتجددة، حيث تبرز محطات عملاقة مثل مجمع بنبان للطاقة الشمسية الذي يعد من أكبر مجمعات الطاقة الشمسية في العالم، ومزارع الرياح في خليج السويس.</p>
+            </div>
+            <div class="card glass">
+                <h3>🏙️ المزيد من الانجازات</h3>
+                <p>يمتد التحول ليشمل البنية التحتية المستدامة من خلال إنشاء مدن الجيل الرابع الذكية مثل العاصمة الإدارية الجديدة، وتطوير شبكات النقل النظيف مثل القطار الكهربائي الخفيف والمونوريل والمبادرة الوطنية للمشروعات الخضراء الذكية  .</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Energy Stats -->
+    
+
+    <!-- Renewable Energy Section -->
+    <section id="energy" class="section">
+        <h2 class="section-title">⚡ الطاقة المتجددة: من الرؤية إلى الواقع</h2>
+        
+        <div class="cards-grid">
+            <div class="card glass">
+                <h3>☀️ مجمع بنبان للطاقة الشمسية</h3>
+                <p>يُعتبر مجمع بنبان للطاقة الشمسية في أسوان أيقونة حقيقية للتحول الأخضر في مصر، بل وفي العالم. يضم المجمع 32 محطة شمسية بقدرة إجمالية تصل إلى 1465 ميجاوات وتكلفة استثمارية بلغت 2 مليار دولار أمريكي.</p>
+                <ul style="margin-top: 16px; color: rgba(255,255,255,0.8);">
+                    <li>• 32 محطة شمسية</li>
+                    <li>• 1465 ميجاوات قدرة إجمالية</li>
+                    <li>• 2 مليار دولار استثمارات</li>
+                    <li>• 2 مليون طن تقليل انبعاثات سنوياً</li>
+                    <li>• آلاف فرص العمل</li>
+                </ul>
+            </div>
+            
+            <div class="card glass">
+                <h3>🌪️ طاقة الرياح: القوة الطبيعية</h3>
+                <p>تستغل مصر إمكانياتها الطبيعية الفريدة في منطقة خليج السويس لإنشاء مزارع رياح عملاقة، مثل مزرعة جبل الزيت بقدرة 580 ميجاوات، ومزرعة رأس غارب بقدرة 250 ميجاوات. وتخطط الدولة للتوسع في هذا القطاع ليصل إجمالي القدرة إلى 15 جيجاوات بحلول عام 2030.</p>
+                <ul style="margin-top: 16px; color: rgba(255,255,255,0.8);">
+                    <li>• مزرعة جبل الزيت: 580 ميجاوات</li>
+                    <li>• مزرعة رأس غارب: 250 ميجاوات</li>
+                    <li>• هدف 2030: 15 جيجاوات</li>
+                    <li>• تقنيات الرادار لحماية الطيور المهاجرة</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Renewable Energy Projects Table -->
+        <div class="table-container glass" style="margin-top: 48px;">
+            <table>
+                <thead>
+                    <tr>
+                        <th>الموقع</th>
+                        <th>التقنية</th>
+                        <th>القدرة الإنتاجية (MW)</th>
+                        <th>التكلفة (مليون دولار)</th>
+                        <th>الأثر البيئي</th>
+                        <th>الأثر الاجتماعي</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>بنبان، أسوان</td>
+                        <td>طاقة شمسية (PV)</td>
+                        <td>1,465 - 1,650</td>
+                        <td>2,000</td>
+                        <td>تقليل انبعاثات ثاني أكسيد الكربون بنحو 2 مليون طن سنوياً</td>
+                        <td>توفير آلاف فرص العمل</td>
+                    </tr>
+                    <tr>
+                        <td>جبل الزيت، خليج السويس</td>
+                        <td>طاقة رياح</td>
+                        <td>580</td>
+                        <td>غير محدد</td>
+                        <td>تقليل الانبعاثات</td>
+                        <td>غير محدد</td>
+                    </tr>
+                    <tr>
+                        <td>رأس غارب، خليج السويس</td>
+                        <td>طاقة رياح</td>
+                        <td>250</td>
+                        <td>غير محدد</td>
+                        <td>تقليل الانبعاثات</td>
+                        <td>غير محدد</td>
+                    </tr>
+                    <tr>
+                        <td>أبو رواش، الجيزة</td>
+                        <td>تحويل مخلفات إلى طاقة (WTE)</td>
+                        <td>30</td>
+                        <td>120</td>
+                        <td>التخلص الآمن من 1200 طن مخلفات يومياً</td>
+                        <td>غير محدد</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+<section class="section">
+        <h2 class="section-title">إحصائيات الطاقة المتجددة</h2>
+        <div class="stats-container">
+            <div class="stat-card glass">
+                <span class="stat-number" data-target="42">0</span>
+                <span class="stat-label">% هدف الطاقة المتجددة 2035</span>
+            </div>
+            <div class="stat-card glass">
+                <span class="stat-number" data-target="60">0</span>
+                <span class="stat-label">% الهدف المحدث 2035</span>
+            </div>
+            <div class="stat-card glass">
+                <span class="stat-number" data-target="72">0</span>
+                <span class="stat-label">% الهدف النهائي 2040</span>
+            </div>
+            <div class="stat-card glass">
+                <span class="stat-number" data-target="1465">0</span>
+                <span class="stat-label">ميجاوات - مجمع بنبان</span>
+            </div>
+        </div>
+    </section>
+
+        <div class="card glass" style="margin-top: 32px;">
+            <h3>📋 قانون تعريفة التغذية</h3>
+            <p>يعد قانون تعريفة التغذية (Feed-in Tariff) أحد الركائز الأساسية التي مكنت هذا النجاح. فقد سمح هذا القانون للقطاع الخاص بإنتاج وبيع الكهرباء المتجددة للشبكة القومية بأسعار ثابتة ومحددة لمدة 25 عاماً. هذا الإطار التشريعي المستقر منح المستثمرين الثقة اللازمة لضخ رؤوس أموال بمليارات الدولارات.</p>
+        </div>
+        
+        <div class="card glass" style="margin-top: 24px;">
+            <h3>🦅 التحديات البيئية وحلولها</h3>
+            <p>تواجه مشاريع الرياح في خليج السويس تحدياً بيئياً خاصاً، حيث تقع المنطقة على مسار هجرة رئيسي لمئات الآلاف من الطيور المهاجرة سنوياً. لقد تعاملت الحكومة المصرية مع هذا التحدي بشكل استباقي من خلال:</p>
+            <ul style="margin-top: 16px; color: rgba(255,255,255,0.8);">
+                <li>• استخدام تقنية الرادار الحديثة للتنبؤ بقدوم أسراب الطيور</li>
+                <li>• إيقاف التوربينات مؤقتاً لحماية الطيور من الاصطدام</li>
+                <li>• إنشاء وحدة متخصصة لمراقبة الطيور المهاجرة</li>
+                <li>• ضمان التزام الشركات بالمعايير البيئية الدولية</li>
+            </ul>
+        </div>
+        <div class="card glass" style="margin-top: 32px;">
+            <h3>📈 من تلبية الطلب المحلي إلى تصدير الطاقة</h3>
+            <p>إن التحول من "تلبية الطلب المحلي" إلى "تصدير الطاقة" يمثل قفزة نوعية في الاقتصاد المصري. فالاستثمارات الضخمة في الطاقة المتجددة خلقت فائضاً في الإنتاج، والإجابة الاستراتيجية على كيفية استغلال هذا الفائض تكمن في مشاريع الربط الكهربائي. هذا التوجه يضع مصر في موضع جيوسياسي واقتصادي جديد، ويوضح أن التنمية الخضراء أصبحت أداة لتعزيز الأمن الاقتصادي القومي.</p>
+        </div>
+    </section>
+
+    <!-- Smart Cities Section -->
+    <section id="cities" class="section">
+        <h2 class="section-title">🏙️ المدن المستدامة والبنية التحتية الذكية</h2>
+        
+        <div class="card glass" style="margin-bottom: 32px;">
+            <h3>🌟 مدن الجيل الرابع</h3>
+            <p>تتبنى مصر نهجاً جديداً في التخطيط العمراني من خلال إنشاء مدن الجيل الرابع، التي صُممت منذ البداية لتكون مستدامة وذكية. تهدف هذه المدن، مثل العاصمة الإدارية الجديدة والعلمين الجديدة، إلى توفير حياة أفضل للمواطنين عبر الاعتماد على النقل العام المستدام والمساحات الخضراء الواسعة وأنظمة إدارة المياه والنفايات الذكية.</p>
+        </div>
+
+        <div class="cards-grid">
+            <div class="card glass">
+                <h3>🏛️ العاصمة الإدارية الجديدة</h3>
+                <p>تُعد العاصمة الإدارية الجديدة مشروعاً استراتيجياً للخروج من الوادي الضيق والتعامل مع النمو السكاني المتزايد. وتتميز المدينة بمجموعة من المشاريع الخضراء والذكية:</p>
+                
+                <div style="margin-top: 20px;">
+                    <h4 style="color: #00c851; margin-bottom: 12px;">🌊 النهر الأخضر</h4>
+                    <ul style="color: rgba(255,255,255,0.8); line-height: 1.8;">
+                        <li>• حديقة مركزية شريانية تحاكي مجرى نهر النيل</li>
+                        <li>• يربط جميع أحياء العاصمة العشرين</li>
+                        <li>• يمتد لأكثر من 35 كيلومتراً ويغطي مساحة 6,200 فدان</li>
+                        <li>• ستة أضعاف حجم "سنترال بارك" في نيويورك</li>
+                        <li>• يضم بحيرتين صناعيتين ومجموعة متنوعة من الحدائق</li>
+                        <li>• الحديقة الدولية والرياضية والنباتية</li>
+                        <li>• ممرات للمشي والدراجات</li>
+                        <li>• معالجة المياه ثلاثياً لضمان جودتها</li>
+                    </ul>
+                </div>
+
+                <div id="transportation" style="margin-top: 20px;">
+                    <h4 style="color: #00c851; margin-bottom: 12px;">🚊 النقل المستدام</h4>
+                    <ul style="color: rgba(255,255,255,0.8); line-height: 1.8;">
+                        <li>• مشروع المونوريل الكهربائي يربط المدينة بمدينة نصر</li>
+                        <li>• صديق للبيئة ويعمل بالكهرباء بمعدل استهلاك أقل</li>
+                        <li>• القطار الكهربائي الخفيف (LRT)</li>
+                        <li>• يربط العاصمة الإدارية بمحطة عدلي منصور بمنطقة السلام</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="card glass">
+                <h3>🏖️ مدينة العلمين الجديدة</h3>
+                <p>تقع مدينة العلمين الجديدة على الساحل الشمالي الغربي لمصر على مساحة 48 ألف فدان، وتُعد نموذجاً للمدن الذكية المستدامة التي تجمع بين الوظائف السياحية والسكنية والصناعية والتعليمية. وتستهدف المدينة استيعاب حوالي 2 مليون نسمة عند اكتمالها.</p>
+                
+                <div style="margin-top: 20px;">
+                    <h4 style="color: #00c851; margin-bottom: 12px;">🌿 البنية التحتية الخضراء</h4>
+                    <ul style="color: rgba(255,255,255,0.8); line-height: 1.8;">
+                        <li>• ممشى سياحي ضخم بطول 14 كيلومتراً</li>
+                        <li>• عدة أبراج شاطئية ومناطق ترفيهية</li>
+                        <li>• حدائق ومساحات خضراء وبحيرات صناعية</li>
+                        <li>• خلق بيئة صحية للسكان</li>
+                    </ul>
+                </div>
+
+                <div style="margin-top: 20px;">
+                    <h4 style="color: #00c851; margin-bottom: 12px;">💧 إدارة المياه الذكية</h4>
+                    <ul style="color: rgba(255,255,255,0.8); line-height: 1.8;">
+                        <li>• محطة تحلية مياه البحر بتكلفة 120 مليون دولار</li>
+                        <li>• تعتمد على أحدث التقنيات الأوروبية</li>
+                        <li>• محطة معالجة مياه الصرف الصحي</li>
+                        <li>• نظام المعالجة الثلاثية لدرجة نقاء عالية</li>
+                        <li>• إعادة استخدام المياه في الزراعة</li>
+                        <li>• المحافظة على البيئة من التلوث</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        
+    </section>
+    <section id="cities" class="section">
+  <h2 class="section-title">النقل المستدام 🚊</h2>
+
+  <div class="card glass" style="margin-top: 32px;">
+    <h3>يشهد قطاع النقل في مصر تحولاً كبيراً</h3>
+    <p>
+      يأتي هذا التحول ضمن رؤية مصر 2030 للتنمية المستدامة، بهدف تقليل الانبعاثات الكربونية،
+      مواجهة التغيرات المناخية، تحسين جودة الحياة في المدن، وتقليل الازدحام المروري.
+    </p>
+  </div>
+
+  <div class="card glass" style="margin-top: 20px;">
+    <h3>أبرز محاور النقل المستدام في مصر</h3>
+
+    <h4>1. مشروعات النقل الجماعي الكهربائي</h4>
+    <ul>
+      <li><strong>القطار الكهربائي الخفيف (LRT):</strong> يربط العاصمة الإدارية الجديدة بمدن شرق القاهرة (العاشر من رمضان، بدر) بوسيلة نقل سريعة وفعالة وصديقة للبيئة.</li>
+      <li><strong>القطار الكهربائي السريع:</strong> شبكة تربط العين السخنة بمدينة مرسى مطروح مرورًا بالعاصمة الإدارية والعلمين الجديدة.</li>
+      <li><strong>المونوريل:</strong> مشروعان كهربائيان لربط العاصمة الإدارية ومدينة 6 أكتوبر بالقاهرة.</li>
+      <li><strong>تطوير مترو الأنفاق:</strong> توسيع الشبكة القائمة وإضافة خطوط جديدة.</li>
+      <li><strong>الأوتوبيسات الكهربائية والترددية:</strong> إحلال وتجديد أسطول النقل العام بأتوبيسات كهربائية أو تعمل بالغاز الطبيعي، بالإضافة إلى الأتوبيس الترددي.</li>
+    </ul>
+
+    <h4>2. تشجيع وسائل النقل الصديقة للبيئة</h4>
+    <ul>
+      <li><strong>الدراجات الهوائية:</strong> إنشاء مسارات مخصصة وتوفير تسهيلات للمدن مثل الفيوم وشبين الكوم.</li>
+      <li><strong>السيارات الكهربائية:</strong> توطين الصناعة وتقديم حوافز للمواطنين.</li>
+    </ul>
+
+    <h4>3. تطوير البنية التحتية</h4>
+    <ul>
+      <li><strong>السكك الحديدية:</strong> رفع كفاءة الشبكة لنقل الركاب والبضائع.</li>
+      <li><strong>الطرق الخضراء:</strong> زراعة وتشجير الطرق، وإنشاء كباري علوية للحد من الازدحام.</li>
+    </ul>
+  </div>
+
+  <div class="card glass" style="margin-top: 20px;">
+    <h3>التحديات</h3>
+    <ul>
+      <li>التكاليف الأولية المرتفعة.</li>
+      <li>الحاجة إلى إطار تشريعي وسياسي داعم.</li>
+      <li>مقاومة التغيير من بعض الأفراد.</li>
+    </ul>
+    <p>
+      رغم هذه التحديات، تتجه مصر بخطى ثابتة نحو مستقبل أكثر استدامة
+      من خلال مشاريع طموحة لتحسين جودة الحياة والبيئة.
+    </p>
+  </div>
+</section>
+
+
+
+
+    <!-- Circular Economy Section -->
+    <section id="economy" class="section">
+        <h2 class="section-title">♻️ الاقتصاد الدائري وإدارة الموارد</h2>
+        
+        <div class="card glass" style="margin-bottom: 32px;">
+            <h3>🔄 مفهوم الاقتصاد الدائري</h3>
+            <p>تتجه مصر بشكل متزايد نحو مفهوم الاقتصاد الدائري، الذي يحول المخلفات من عبء بيئي إلى مورد اقتصادي. يتمثل هذا التحول في عدد من المشاريع الرائدة التي تعكس حلاً "مزدوج التأثير"، حيث يساهم في حل مشكلتين رئيسيتين في وقت واحد: التخلص الآمن من المخلفات وتوليد الطاقة النظيفة.</p>
+        </div>
+
+        <div class="cards-grid">
+            <div class="card glass">
+                <h3>⚡ تحويل المخلفات إلى طاقة (Waste-to-Energy)</h3>
+                <p>يتم إنشاء أول محطة لتحويل المخلفات الصلبة إلى طاقة كهربائية في منطقة أبو رواش بمحافظة الجيزة. يهدف المشروع إلى معالجة 1200 طن من المخلفات يومياً لإنتاج 30 ميجاوات من الكهرباء، مما يساهم في حل مشكلة التراكم السكاني للمخلفات وتوفير مصدر جديد للطاقة.</p>
+                <ul style="margin-top: 16px; color: rgba(255,255,255,0.8);">
+                    <li>• معالجة 1200 طن مخلفات يومياً</li>
+                    <li>• إنتاج 30 ميجاوات كهرباء</li>
+                    <li>• حل مشكلة تراكم المخلفات</li>
+                    <li>• توفير مصدر طاقة جديد</li>
+                </ul>
+            </div>
+            
+            <div class="card glass">
+                <h3>🔥 إنتاج الوقود البديل (RDF)</h3>
+                <p>تتبنى مصانع الأسمنت في مصر، مثل مصنع وادي النيل للأسمنت في بني سويف، استخدام الوقود البديل المصنوع من المخلفات الزراعية والبلدية. هذا النهج لا يقلل فقط من التلوث الناتج عن الحرق المكشوف للمخلفات، بل يوفر أيضاً بديلاً مستداماً للوقود الأحفوري في قطاع صناعي كثيف الاستهلاك للطاقة.</p>
+                <ul style="margin-top: 16px; color: rgba(255,255,255,0.8);">
+                    <li>• استخدام المخلفات الزراعية والبلدية</li>
+                    <li>• تقليل التلوث من الحرق المكشوف</li>
+                    <li>• بديل مستدام للوقود الأحفوري</li>
+                    <li>• تطبيق في مصانع الأسمنت</li>
+                </ul>
+            </div>
+        </div>
+         <div class="section" style="padding-top: 64px;">
+            <h3 class="section-title">💧 إدارة المياه والزراعة المستدامة</h3>
+            
+            <div class="cards-grid">
+                <div class="card glass">
+                    <h3>🌊 تحلية المياه بالطاقة المتجددة</h3>
+                    <p>في ظل التحديات المائية، تستثمر مصر في حلول تكنولوجية مبتكرة لضمان أمنها المائي والغذائي. يتم إنشاء محطات لتحلية مياه البحر تعمل بالطاقة الشمسية، مثل محطة مرسى علم ومشروع الضبعة. يضمن هذا النهج توفير مصادر مياه جديدة دون زيادة البصمة الكربونية.</p>
+                </div>
+                
+                <div class="card glass">
+                    <h3>💦 الري الحديث</h3>
+                    <p>تولي الدولة اهتماماً كبيراً بالتحول من الري بالغمر إلى أنظمة الري الحديثة (بالتنقيط والرش)، والتي تساهم في توفير ما بين 30% إلى 40% من احتياجات المياه. هذا التحول يدعم بشكل مباشر المشاريع الزراعية الضخمة.</p>
+                </div>
+                
+                <div class="card glass">
+                    <h3>🤖 الزراعة الذكية والمستدامة</h3>
+                    <p>تعتمد مشاريع مثل "مستقبل مصر الزراعي" على أحدث التقنيات في الري الآلي والزراعة الميكانيكية، مما يزيد من الإنتاجية ويقلل من استهلاك الموارد. إن استخدام التكنولوجيا الخضراء في قطاع المياه والزراعة يعكس إدراكاً عميقاً بأن الأمن المائي هو أولوية استراتيجية.</p>
+                </div>
+            </div>
+        </div>
+        <div class="section" style="padding-top: 64px;">
+            <h3 class="section-title">🌊 مشروع تبطين الترع: نهضة حضارية</h3>
+            
+            <div class="card glass" style="margin-bottom: 32px;">
+                <h3>📋 نظرة عامة على المشروع</h3>
+                <p>يُعد المشروع القومي لتأهيل وتبطين الترع بمثابة نقلة حضارية تسعى إليها الحكومة المصرية لتطوير شبكة الترع والمصارف، مما يساعد على تقليل التلوث البيئي وتحقيق مردود اقتصادي واجتماعي ملموس في المناطق الزراعية. يستهدف المشروع تبطين وتأهيل إجمالي أطوال ترع تصل إلى 20 ألف كيلومتر على مستوى الجمهورية.</p>
+            </div>
+
+            <div class="cards-grid">
+                <div class="card glass">
+                    <h3>💧 ترشيد استهلاك المياه</h3>
+                    <p>يهدف المشروع إلى توفير كميات هائلة من المياه التي كانت تُهدر نتيجة التسرب والتبخر. وتشير الدراسات إلى أن المشروع يمكن أن يوفر ما يتراوح بين 5 إلى 19 مليار متر مكعب من المياه، مما يقلل الفاقد بنسبة 30% إلى 40%. هذه الكمية الموفرة يمكن أن تساهم في زراعة ما يصل إلى مليون فدان في الصحراء.</p>
+                    <ul style="margin-top: 16px; color: rgba(255,255,255,0.8);">
+                        <li>• توفير 5-19 مليار متر مكعب مياه</li>
+                        <li>• تقليل الفاقد 30%-40%</li>
+                        <li>• إمكانية زراعة مليون فدان صحراوي</li>
+                    </ul>
+                </div>
+                
+                <div class="card glass">
+                    <h3>🌾 تحسين الإنتاج الزراعي</h3>
+                    <p>يساعد تبطين الترع على وصول المياه إلى نهاياتها بسهولة وسرعة، مما يضمن تحقيق عدالة توزيع المياه بين المزارعين وزيادة الإنتاجية. كما يساهم في تقليل تكاليف الزراعة ومكافحة الحشائش.</p>
+                    <ul style="margin-top: 16px; color: rgba(255,255,255,0.8);">
+                        <li>• وصول المياه بسهولة وسرعة</li>
+                        <li>• عدالة توزيع المياه</li>
+                        <li>• زيادة الإنتاجية الزراعية</li>
+                        <li>• تقليل تكاليف الزراعة</li>
+                    </ul>
+                </div>
+                
+                <div class="card glass">
+                    <h3>🏥 الأثر الاجتماعي والبيئي</h3>
+                    <p>ساهم المشروع في توفير حوالي 8,000 فرصة عمل. كما أنه يحد من انتشار القوارض والحشرات التي كانت تتواجد في الترع غير المبطنة، مما يقلل من انتشار الأمراض ويحمي الصحة العامة. ويوفر المشروع بيئة نظيفة وآمنة للمجتمعات الريفية.</p>
+                    <ul style="margin-top: 16px; color: rgba(255,255,255,0.8);">
+                        <li>• 8,000 فرصة عمل</li>
+                        <li>• الحد من انتشار القوارض والحشرات</li>
+                        <li>• تقليل انتشار الأمراض</li>
+                        <li>• بيئة نظيفة وآمنة</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Canal Lining Progress Table -->
+            <div class="table-container glass" style="margin-top: 48px;">
+                <h4 style="color: white; text-align: center; margin-bottom: 24px;">إنجازات المحافظات في مشروع تبطين الترع</h4>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>المحافظة</th>
+                            <th>الطول المنجز (كم)</th>
+                            <th>الطول المستهدف (كم)</th>
+                            <th>نسبة الإنجاز</th>
+                            <th>التكلفة (مليار جنيه)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>القليوبية</td>
+                            <td>186</td>
+                            <td>غير محدد</td>
+                            <td>المرحلة الأولى مكتملة</td>
+                            <td>غير محدد</td>
+                        </tr>
+                        <tr>
+                            <td>الإسكندرية</td>
+                            <td>9 ترع</td>
+                            <td>غير محدد</td>
+                            <td>84%</td>
+                            <td>غير محدد</td>
+                        </tr>
+                        <tr>
+                            <td>البحيرة</td>
+                            <td>520 (215 ترعة)</td>
+                            <td>غير محدد</td>
+                            <td>مكتمل</td>
+                            <td>2.8</td>
+                        </tr>
+                        <tr>
+                            <td>كفر الشيخ</td>
+                            <td>228</td>
+                            <td>1,000</td>
+                            <td>23%</td>
+                            <td>غير محدد</td>
+                        </tr>
+                        <tr>
+                            <td>بني سويف</td>
+                            <td>542.4</td>
+                            <td>غير محدد</td>
+                            <td>مكتمل</td>
+                            <td>1.325</td>
+                        </tr>
+                        <tr>
+                            <td>أسوان</td>
+                            <td>195</td>
+                            <td>300</td>
+                            <td>65%</td>
+                            <td>1</td>
+                        </tr>
+                        <tr>
+                            <td>الأقصر</td>
+                            <td>500</td>
+                            <td>غير محدد</td>
+                            <td>مكتمل تقريباً</td>
+                            <td>غير محدد</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+       
+    </section>
+
+    <!-- Social and Local Initiatives Section -->
+    <section class="section">
+        <h2 class="section-title">🌍 الأبعاد الاجتماعية والمحلية</h2>
+        
+        <div class="card glass" style="margin-bottom: 32px;">
+            <h3>🚀 المبادرة الوطنية للمشروعات الخضراء الذكية</h3>
+            <p>تتجلى جهود مصر في التنمية الخضراء في مبادرات لامركزية تهدف إلى تمكين المجتمعات المحلية وتشجيع الابتكار من القاعدة إلى القمة. تعد "المبادرة الوطنية للمشروعات الخضراء الذكية" مثالاً بارزاً على هذا النهج، حيث تستهدف كافة المحافظات وتشمل فئات متنوعة من المشاريع، من الشركات الناشئة والمشاريع الصغيرة إلى المبادرات المجتمعية.</p>
+        </div>
+
+        <!-- Green Smart Projects Table -->
+        <div class="table-container glass" style="margin-bottom: 32px;">
+            <h4 style="color: white; text-align: center; margin-bottom: 24px;">المشاريع الفائزة في المبادرة الوطنية للمشروعات الخضراء الذكية (دورة COP28)</h4>
+            <table>
+                <thead>
+                    <tr>
+                        <th>اسم المشروع</th>
+                        <th>المحافظة</th>
+                        <th>الفئة</th>
+                        <th>الأهداف الرئيسية</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>البيوت الريفية الخضراء</td>
+                        <td>الوادي الجديد</td>
+                        <td>مشاريع صغيرة</td>
+                        <td>توفير سكن مستدام بتكلفة منخفضة وربطه بالزراعة</td>
+                    </tr>
+                    <tr>
+                        <td>مشروع الصرف الصحي المتكامل</td>
+                        <td>سيوة</td>
+                        <td>مشاريع كبيرة</td>
+                        <td>معالجة مياه الصرف الصحي وحماية الأراضي الزراعية</td>
+                    </tr>
+                    <tr>
+                        <td>مكافحة الآفات الزراعية بالذكاء الاصطناعي</td>
+                        <td>غير محدد</td>
+                        <td>مشاريع ناشئة</td>
+                        <td>تقليل استخدام المبيدات الكيميائية وزيادة الإنتاجية</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="cards-grid">
+            <div class="card glass">
+                <h3>🏘️ البيوت الريفية الخضراء بالوادي الجديد</h3>
+                <p>يمثل هذا المشروع نموذجاً مبتكراً لتوفير سكن مجهز بالكامل بتكلفة منخفضة لشباب الخريجين، مع ربطه بأراضٍ زراعية جاهزة. يجمع هذا المشروع بين الإسكان المستدام، التنمية الريفية، وتوفير فرص عمل جديدة، مما يحسن جودة الحياة في المجتمعات الريفية.</p>
+            </div>
+            
+            <div class="card glass">
+                <h3>🏺 مشروع الصرف الصحي المتكامل بسيوة</h3>
+                <p>يحل هذا المشروع مشكلة بيئية مزمنة في واحة سيوة من خلال إنشاء شبكة صرف صحي متكاملة ومحطة معالجة. يساهم المشروع في الحفاظ على صحة المواطنين وسلامة التربة الزراعية من التلوث.</p>
+            </div>
+            
+            <div class="card glass">
+                <h3>🤖 مكافحة الآفات الزراعية بالذكاء الاصطناعي</h3>
+                <p>يربط هذا المشروع بين التكنولوجيا الرقمية والزراعة المستدامة، حيث يستخدم الذكاء الاصطناعي لمراقبة المحاصيل والتنبؤ بالآفات، مما يقلل من استخدام المبيدات الكيميائية ويزيد من إنتاجية المحاصيل.</p>
+            </div>
+        </div>
+
+        <div class="card glass" style="margin-top: 32px;">
+            <h3>⚖️ العدالة الاجتماعية والتنمية الشاملة</h3>
+            <p>إن هذه المبادرة تعكس أن الدولة تولي اهتماماً خاصاً للمشاريع التي تعالج المشكلات اليومية للمواطنين. من خلال تشجيع الشركات الناشئة ومنظمات المجتمع المدني، فإن الدولة لا تستثمر في التكنولوجيا فحسب، بل في الكوادر البشرية والابتكار المحلي. هذا النهج يضمن أن تصل فوائد التنمية الخضراء إلى جميع المحافظات والفئات، مما يحقق مبدأ العدالة الاجتماعية الذي تنص عليه رؤية 2030.</p>
+        </div>
+    </section>
+
+    <!-- Digital Transformation Section -->
+    <section class="section">
+        <h2 class="section-title">💻 التحول الرقمي والتكنولوجيا الخضراء</h2>
+        
+        <div class="card glass">
+            <h3>🔗 تكامل استراتيجي</h3>
+            <p>لم يعد التحول الرقمي والتكنولوجيا الخضراء مسارين منفصلين، بل أصبحا متكاملين بشكل وثيق في الاستراتيجية المصرية. تكنولوجيا المعلومات الخضراء (Green IT) هي جزء أساسي من هذا التكامل، حيث تهدف إلى تقليل الأثر البيئي لقطاع التكنولوجيا.</p>
+            
+            <div style="margin-top: 24px;">
+                <h4 style="color: #00c851; margin-bottom: 16px;">تطبيقات التكنولوجيا الرقمية في البيئة:</h4>
+                <ul style="color: rgba(255,255,255,0.8); line-height: 1.8;">
+                    <li>• استخدام الذكاء الاصطناعي في مكافحة الآفات الزراعية</li>
+                    <li>• أنظمة المراقبة المتقدمة في إدارة المخلفات والمياه</li>
+                    <li>• تقنيات الرادار لحماية الطيور المهاجرة في مزارع الرياح</li>
+                    <li>• أنظمة إدارة الطاقة الذكية في المدن الجديدة</li>
+                    <li>• منصات رقمية لمراقبة الأداء البيئي</li>
+                </ul>
+            </div>
+            
+            <p style="margin-top: 20px; color: rgba(255,255,255,0.9);">هذا التكامل الاستراتيجي يوضح أن مصر تنظر إلى التنمية المستدامة كمنظومة شاملة تعتمد على دمج كل الأدوات المتاحة، سواء كانت تقنية أو تشريعية، لتعظيم الفوائد الاقتصادية والبيئية.</p>
+        </div>
+    </section>
+
+    <!-- Future Prospects Section -->
+    <section id="future" class="section">
+        <h2 class="section-title">🚀 التحديات والآفاق المستقبلية</h2>
+        
+        <div class="card glass" style="margin-bottom: 32px;">
+            <h3>⚠️ التحديات القائمة</h3>
+            <p>على الرغم من الإنجازات الضخمة، لا تزال هناك تحديات قائمة تتطلب مزيداً من الاهتمام. تشمل هذه التحديات ارتفاع التكلفة الأولية لبعض المشاريع مثل تحلية المياه بالطاقة المتجددة، والحاجة إلى توفير المزيد من الحوافز التشريعية والمالية لجذب الاستثمارات. كما أن مشاريع مثل مزارع الرياح تتطلب إدارة مستمرة لآثارها البيئية على الموائل الطبيعية.</p>
+        </div>
+        
+
+    </section>
+    <section class="section">
+        <h2 class="section-title">مشروعات المستقبل الواعدة 🔮</h2>
+        <div class="cards-grid">
+            <div class="card glass">
+                <h3>🌬️ استراتيجية الهيدروجين الأخضر</h3>
+                <p>أطلقت مصر استراتيجية لإنتاج الهيدروجين الأخضر بحلول عام 2040، بهدف الاستفادة من ميزتها التنافسية في وفرة الطاقة الشمسية والرياح وموقع قناة السويس. وقد تم توقيع اتفاقيات لتنفيذ مشاريع تجريبية لإنتاج الهيدروجين الأخضر في ميناء السخنة.</p>
+                <ul style="margin-top: 16px; color: rgba(255,255,255,0.8);">
+                    <li>• هدف الإنتاج: 2040</li>
+                    <li>• الاستفادة من الطاقة الشمسية والرياح</li>
+                    <li>• موقع قناة السويس الاستراتيجي</li>
+                    <li>• مشاريع تجريبية في ميناء السخنة</li>
+                </ul>
+            </div>
+            
+            <div class="card glass">
+                <h3>🔌 الربط الكهربائي الإقليمي والدولي</h3>
+                <p>تخطط مصر لتصبح مركزاً إقليمياً لتداول الطاقة من خلال مشاريع ربط كهربائي مع دول الجوار مثل الأردن وليبيا والسودان، بالإضافة إلى مشروع الربط مع أوروبا عبر اليونان وقبرص. مشروع الربط مع المملكة العربية السعودية، الذي تبلغ تكلفته 1.8 مليار دولار، يعد أحد أضخم المشاريع من نوعها.</p>
+                <ul style="margin-top: 16px; color: rgba(255,255,255,0.8);">
+                    <li>• ربط مع الأردن وليبيا والسودان</li>
+                    <li>• مشروع الربط مع أوروبا</li>
+                    <li>• الربط مع السعودية: 1.8 مليار دولار</li>
+                    <li>• تبادل 3000 ميجاوات</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+    <!-- Legislative and Financial Framework -->
+    <section class="section">
+        <h2 class="section-title">📋 الأطر التشريعية والمالية</h2>
+        
+        <div class="table-container glass">
+            <table>
+                <thead>
+                    <tr>
+                        <th>السياسة/القانون</th>
+                        <th>الهدف الرئيسي</th>
+                        <th>الفوائد للمستثمر</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>قانون تعريفة التغذية</td>
+                        <td>جذب الاستثمارات الخاصة في الطاقة المتجددة</td>
+                        <td>ضمان شراء الطاقة المنتجة بأسعار ثابتة لمدة 25 عاماً</td>
+                    </tr>
+                    <tr>
+                        <td>قانون الاستثمار 72 لسنة 2017</td>
+                        <td>توفير بيئة استثمارية جاذبة</td>
+                        <td>حوافز ضريبية ومالية للمشاريع المستدامة</td>
+                    </tr>
+                    <tr>
+                        <td>السندات الخضراء</td>
+                        <td>تمويل مشاريع البنية التحتية الخضراء</td>
+                        <td>توفير مصادر تمويل جديدة للمشاريع الصديقة للبيئة</td>
+                    </tr>
+                    <tr>
+                        <td>الشراكات الدولية</td>
+                        <td>تأمين التمويل والدعم الفني</td>
+                        <td>تعزيز الثقة في السوق المصري وتسهيل الاستثمار الأجنبي المباشر</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- Timeline -->
+    <section class="section">
+        <h2 class="section-title">📅 خط زمني للإنجازات الرئيسية</h2>
+        
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-content glass">
+                    <h3>2016-2019</h3>
+                    <h4>بداية التحول</h4>
+                    <p>إطلاق قانون تعريفة التغذية وبداية إنشاء مجمع بنبان للطاقة الشمسية. وضع الأسس التشريعية للاستثمار في الطاقة المتجددة.</p>
+                </div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-content glass">
+                    <h3>2019-2021</h3>
+                    <h4>تشغيل المشاريع الكبرى</h4>
+                    <p>تشغيل مجمع بنبان ومزارع الرياح في خليج السويس. بداية إنشاء المدن الذكية والعاصمة الإدارية الجديدة.</p>
+                </div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-content glass">
+                    <h3>2021-2023</h3>
+                    <h4>توسيع النطاق</h4>
+                    <p>إطلاق مشروع تبطين الترع والمبادرة الوطنية للمشروعات الخضراء الذكية. تطوير البنية التحتية للنقل المستدام.</p>
+                </div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-content glass">
+                    <h3>2023-2025</h3>
+                    <h4>التوسع والتطوير</h4>
+                    <p>تشغيل القطار الكهربائي الخفيف والمونوريل. بدء مشاريع تحويل المخلفات إلى طاقة والاقتصاد الدائري.</p>
+                </div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-content glass">
+                    <h3>2025-2040</h3>
+                    <h4>المستقبل الأخضر</h4>
+                    <p>تحقيق أهداف الطاقة المتجددة وإطلاق مشاريع الهيدروجين الأخضر. تحقيق رؤية مصر 2030 والاستراتيجية الوطنية للتغير المناخي 2050.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Key Concepts Section -->
+    
+
+    <!-- Strategic Framework Section -->
+    <section class="section">
+        <h2 class="section-title">🎯 الإطار الاستراتيجي والمنظومة الشاملة</h2>
+        
+        <div class="cards-grid">
+            <div class="card glass">
+                <h3>📊 رؤية مصر 2030</h3>
+                <p>تعد "رؤية مصر 2030" بمثابة البوصلة التي توجه استراتيجيات الدولة وتضع التنمية المستدامة في صلب أولوياتها، مع التركيز على الأبعاد الاقتصادية والاجتماعية والبيئية. وتحدد الرؤية محاور رئيسية مثل البيئة، والطاقة، والتنمية العمرانية كركائز أساسية لتحقيق مستقبل مستدام.</p>
+            </div>
+            
+            <div class="card glass">
+                <h3>🌡️ الاستراتيجية الوطنية للتغير المناخي 2050</h3>
+                <p>تأتي "الاستراتيجية الوطنية للتغير المناخي 2050" لتترجم رؤية مصر 2030 إلى خطط عمل تنفيذية، مما يضمن أن تكون كافة المشاريع والمبادرات متسقة مع الأهداف الوطنية والدولية. هذا الإطار الاستراتيجي يعكس التزام مصر بأهداف التنمية المستدامة للأمم المتحدة.</p>
+            </div>
+            
+            <div class="card glass">
+                <h3>🤝 الشراكات الدولية</h3>
+                <p>يُعد التحول نحو الاقتصاد الأخضر في مصر جزءاً من رؤية أعمق وطموحة لتحقيق التنمية الشاملة والمستدامة. لا تنفصل هذه الجهود عن الالتزامات الدولية لمصر تجاه أهداف التنمية المستدامة للأمم المتحدة، والتي تسعى إلى تحقيقها من خلال أطر وطنية محددة بدقة.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Conclusion Section -->
+    <section class="section">
+        <h2 class="section-title">✨ الخاتمة والنتائج الرئيسية</h2>
+        
+        <div class="card glass" style="margin-bottom: 32px;">
+            <h3>🏆 مصر: شريك رئيسي في التحول الأخضر</h3>
+            <p>يُظهر التحليل أن مصر ليست مجرد دولة عابرة في مسيرة التحول الأخضر، بل هي شريك رئيسي وفاعل على الساحة العالمية. من خلال استثماراتها في التكنولوجيا الخضراء، تخطيطها الاستراتيجي، والتزامها الراسخ، ترسم مصر لنفسها وللمنطقة بأسرها مساراً نحو مستقبل أكثر ازدهاراً، نظافة، واستدامة.</p>
+        </div>
+
+        <div class="cards-grid">
+            <div class="card glass">
+                <h3>💰 الاستثمار الموجه</h3>
+                <p>تركز الدولة على الاستثمار في مشاريع عملاقة مثل مجمع بنبان ومزارع الرياح، مما يضعها في موقع الصدارة عالمياً في مجال الطاقة المتجددة. هذه الاستثمارات لا تخدم فقط الأهداف البيئية، بل تفتح آفاقاً جديدة للنمو الاقتصادي وخلق فرص العمل.</p>
+            </div>
+            
+            <div class="card glass">
+                <h3>🏘️ الشمولية واللامركزية</h3>
+                <p>تعمل مبادرات مثل "المبادرة الوطنية للمشروعات الخضراء الذكية" على ضمان أن تكون التنمية الخضراء شاملة وتصل إلى كل المحافظات، وتخدم فئات متنوعة من المجتمع. هذا النهج يحقق مبدأ العدالة الاجتماعية ويضمن تحسين جودة الحياة للمواطنين.</p>
+            </div>
+            
+            <div class="card glass">
+                <h3>🔗 التكامل الاستراتيجي</h3>
+                <p>يتم دمج التكنولوجيا الخضراء في صلب التخطيط العمراني، وإدارة الموارد، وحتى الأمن القومي، مما يعكس نهجاً متكاملاً لا يرى في القضايا البيئية تحديات منفصلة، بل فرصاً مترابطة لتحقيق التنمية المستدامة الشاملة.</p>
+            </div>
+            
+            <div class="card glass">
+                <h3>👥 بناء القدرات</h3>
+                <p>بالإضافة إلى الاستثمار في البنية التحتية، تستثمر مصر في بناء الأطر التشريعية والكوادر البشرية، مما يضمن استدامة التحول على المدى الطويل. هذا الاستثمار في رأس المال البشري والابتكار المحلي يعزز من القدرة التنافسية للاقتصاد المصري.</p>
+            </div>
+            
+            <div class="card glass">
+                <h3>🚀 التطلع للمستقبل</h3>
+                <p>لا تكتفي مصر بالإنجازات الحالية، بل تضع خططاً طموحة لمشاريع مستقبلية في قطاعات مثل الهيدروجين الأخضر والربط الكهربائي، مما يعزز من مكانتها كمركز إقليمي للطاقة ويفتح آفاقاً جديدة للتعاون الدولي.</p>
+            </div>
+            
+            <div class="card glass">
+                <h3>🌍 نموذج قابل للتكرار</h3>
+                <p>إن هذا التحليل العميق يؤكد أن استراتيجية مصر للتحول الأخضر هي نموذج متكامل يمكن تكراره، ويقدم دليلاً ملموساً على أن التنمية المستدامة هي مفتاح المستقبل الاقتصادي والبيئي والاجتماعي. هذا النموذج يمكن أن يُلهم دول أخرى في المنطقة والعالم.</p>
+            </div>
+        </div>
+    </section>
+	<section id="video-section" style="display: flex; justify-content: center; align-items: center; padding: 50px; background: #f0f0f009;">
+        <div style="background: #fefefe39; border-radius: 20px; box-shadow: 0 8px 20px rgba(0,0,0,0.2); overflow: hidden; max-width: 600px; width: 100%;">
+        <iframe id="yt-video"
+        width="100%" height="350"
+        src="https://www.youtube.com/embed/JaWmOLHf1Jg?autoplay=1&mute=1&enablejsapi=1"
+        frameborder="0"
+        allow="autoplay; encrypted-media"
+        allowfullscreen>
+        </iframe>
+    
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer glass">
+        <p>&copy; 2025 مصر نحو مستقبل أخضر - جميع الحقوق محفوظة</p>
+        <p style="margin-top: 8px; font-size: 0.9rem;">تم إنشاء هذا الموقع بناءً على التقرير الاستراتيجي لإنجازات مصر في التكنولوجيا الخضراء</p>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Header scroll effect
+        window.addEventListener('scroll', function() {
+            const header = document.getElementById('header');
+            if (window.scrollY > 100) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Counter animation
+        function animateCounters() {
+            const counters = document.querySelectorAll('.stat-number');
+            counters.forEach(counter => {
+                const target = parseInt(counter.getAttribute('data-target'));
+                const duration = 2000;
+                const step = target / (duration / 16);
+                let current = 0;
+                
+                const timer = setInterval(() => {
+                    current += step;
+                    if (current >= target) {
+                        counter.textContent = target;
+                        clearInterval(timer);
+                    } else {
+                        counter.textContent = Math.floor(current);
+                    }
+                }, 16);
+            });
+        }
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animationDelay = '0s';
+                    entry.target.style.animationFillMode = 'forwards';
+                    
+                    // Trigger counter animation for stats
+                    if (entry.target.classList.contains('stats-container')) {
+                        setTimeout(animateCounters, 500);
+                    }
+                }
+            });
+        }, observerOptions);
+
+        // Observe all animated elements
+        document.addEventListener('DOMContentLoaded', function() {
+            const animatedElements = document.querySelectorAll('.card, .section-title, .timeline-item, .stats-container');
+            animatedElements.forEach(el => observer.observe(el));
+
+            // Create floating particles
+            createParticles();
+            
+            // Initialize smooth scroll behavior
+            document.documentElement.style.scrollBehavior = 'smooth';
+        });
+
+        // Create floating particles
+        function createParticles() {
+            const particleCount = 20;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + 'vw';
+                particle.style.animationDuration = (Math.random() * 10 + 10) + 's';
+                particle.style.animationDelay = Math.random() * 10 + 's';
+                document.body.appendChild(particle);
+                
+                // Remove and recreate particle after animation
+                setTimeout(() => {
+                    if (particle.parentNode) {
+                        particle.parentNode.removeChild(particle);
+                    }
+                    createParticle();
+                }, (parseFloat(particle.style.animationDuration) + parseFloat(particle.style.animationDelay)) * 1000);
+            }
+        }
+
+        function createParticle() {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * 100 + 'vw';
+            particle.style.animationDuration = (Math.random() * 10 + 10) + 's';
+            document.body.appendChild(particle);
+            
+            setTimeout(() => {
+                if (particle.parentNode) {
+                    particle.parentNode.removeChild(particle);
+                }
+                createParticle();
+            }, parseFloat(particle.style.animationDuration) * 1000);
+        }
+
+        // Enhanced hover effects for cards
+        document.addEventListener('DOMContentLoaded', function() {
+            const cards = document.querySelectorAll('.card');
+            
+            cards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-12px) scale(1.03)';
+                    this.style.boxShadow = '0 25px 80px rgba(0, 0, 0, 0.25)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0) scale(1)';
+                    this.style.boxShadow = '0 8px 32px rgba(0, 0, 0, 0.1)';
+                });
+            });
+        });
+
+        // Add dynamic background gradient animation
+        let gradientAngle = 135;
+        setInterval(() => {
+            gradientAngle += 0.5;
+            document.body.style.background = `linear-gradient(${gradientAngle}deg, #667eea 0%, #764ba2 100%)`;
+        }, 100);
+
+        // Performance optimization: Reduce animations on low-performance devices
+        if (navigator.hardwareConcurrency && navigator.hardwareConcurrency < 4) {
+            document.documentElement.style.setProperty('--animation-duration', '0.3s');
+        }
+    </script>
+</body>
+</html>
